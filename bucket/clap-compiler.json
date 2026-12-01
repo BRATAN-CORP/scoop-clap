@@ -1,0 +1,14 @@
+{
+    "version": "0.35.1",
+    "description": "Command-line frontend for C and C++ with automatic toolchain setup.",
+    "homepage": "https://github.com/BRATAN-CORP/clap",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/BRATAN-CORP/clap/releases/download/v0.35.1/clap-0.35.1-windows-x64.zip",
+            "hash": "07655dcc5aa16620401347b909c5c78de976887f3fefacba38b9577271c6fca2"
+        }
+    },
+    "extract_dir": "clap",
+    "bin": "clap.exe"
+}
