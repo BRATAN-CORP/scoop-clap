@@ -1,14 +1,27 @@
 {
-    "version": "0.35.1",
-    "description": "Command-line frontend for C and C++ with automatic toolchain setup.",
-    "homepage": "https://github.com/BRATAN-CORP/clap",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/BRATAN-CORP/clap/releases/download/v0.35.1/clap-0.35.1-windows-x64.zip",
-            "hash": "07655dcc5aa16620401347b909c5c78de976887f3fefacba38b9577271c6fca2"
-        }
-    },
-    "extract_dir": "clap",
-    "bin": "clap.exe"
+  "version": "0.43.0",
+  "description": "Zero-setup C/C++ compiler frontend",
+  "homepage": "https://github.com/BRATAN-CORP/clap",
+  "license": "MIT",
+  "depends": [
+    "python",
+    "cmake",
+    "ninja"
+  ],
+  "url": "https://files.pythonhosted.org/packages/81/bb/893c21eb2ec33d60d29c7ac6aaf7267128b1543d4e32ba1ad3398252f4ed/clap_compiler-0.43.0-py3-none-any.whl#/clap-compiler.zip",
+  "hash": "sha256:a46dfb761b9726880cb2ceaeb441437a7206e463a881cc7511ffe94fe7f96d28",
+  "pre_install": [
+    "$launcher = Join-Path $dir 'clap.ps1'",
+    "@'",
+    "$ErrorActionPreference = 'Stop'",
+    "$env:PYTHONPATH = \"$PSScriptRoot$([IO.Path]::PathSeparator)$env:PYTHONPATH\"",
+    "& python -m clap_compiler @args",
+    "exit $LASTEXITCODE",
+    "'@ | Set-Content -Path $launcher -Encoding ASCII"
+  ],
+  "bin": "clap.ps1",
+  "notes": [
+    "This package is pinned to the published PyPI wheel and verifies its SHA-256 before installation.",
+    "CLAP downloads its pinned Zig toolchain on first use unless --system/--offline selects another compiler."
+  ]
 }
