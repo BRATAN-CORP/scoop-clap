@@ -1,27 +1,27 @@
 {
-  "version": "0.48.1",
-  "description": "Zero-setup C/C++ compiler frontend",
-  "homepage": "https://github.com/BRATAN-CORP/clap",
-  "license": "MIT",
-  "depends": [
-    "python",
-    "cmake",
-    "ninja"
-  ],
-  "url": "https://files.pythonhosted.org/packages/64/15/a42f583552b0d5d93817a77a3b8cebfe4f6c4e6b98045ab8ad7ee99f7a22/clap_compiler-0.48.1-py3-none-any.whl#/clap-compiler.zip",
-  "hash": "sha256:ee4a8909d38e08e128768fdf363c1775d8afcdcfda9e1572aa8bfe64382c7c31",
-  "pre_install": [
-    "$launcher = Join-Path $dir 'clap.ps1'",
-    "@'",
-    "$ErrorActionPreference = 'Stop'",
-    "$env:PYTHONPATH = \"$PSScriptRoot$([IO.Path]::PathSeparator)$env:PYTHONPATH\"",
-    "& python -m clap_compiler @args",
-    "exit $LASTEXITCODE",
-    "'@ | Set-Content -Path $launcher -Encoding ASCII"
-  ],
-  "bin": "clap.ps1",
-  "notes": [
-    "This package is pinned to the published PyPI wheel and verifies its SHA-256 before installation.",
-    "CLAP downloads its pinned Zig toolchain on first use unless --system/--offline selects another compiler."
-  ]
+    "version": "0.61.0",
+    "description": "Zero-setup C/C++ compiler frontend",
+    "homepage": "https://github.com/BRATAN-CORP/clap",
+    "license": "MIT",
+    "depends": [
+        "python",
+        "cmake",
+        "ninja"
+    ],
+    "url": "https://files.pythonhosted.org/packages/72/7c/3603814b2014f4f2d26802f22f38fa9cee9bf2b75d950878f955d27ca5e7/clap_compiler-0.61.0-py3-none-any.whl#/clap-compiler.zip",
+    "hash": "sha256:acf65c722fd079b1b80b54320aa66105ed9fedab95e4c7a85cb7844e385d9c4f",
+    "pre_install": [
+        "$launcher = Join-Path $dir 'clap.ps1'",
+        "@'",
+        "$ErrorActionPreference = 'Stop'",
+        "$env:PYTHONPATH = \"$PSScriptRoot$([IO.Path]::PathSeparator)$env:PYTHONPATH\"",
+        "& python -m clap_compiler @args",
+        "exit $LASTEXITCODE",
+        "'@ | Set-Content -Path $launcher -Encoding ASCII"
+    ],
+    "bin": "clap.ps1",
+    "notes": [
+        "This package is pinned to the published PyPI wheel and verifies its SHA-256 before installation.",
+        "CLAP downloads its pinned Zig toolchain on first use unless --system/--offline selects another compiler."
+    ]
 }
